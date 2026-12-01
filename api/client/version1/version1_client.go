@@ -1828,6 +1828,8 @@ type ClientService interface {
 
 	V1SpectroClustersDeleteProfiles(params *V1SpectroClustersDeleteProfilesParams) (*V1SpectroClustersDeleteProfilesNoContent, error)
 
+	V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateOK, error)
+
 	V1SpectroClustersEdgeNativeCreate(params *V1SpectroClustersEdgeNativeCreateParams) (*V1SpectroClustersEdgeNativeCreateCreated, error)
 
 	V1SpectroClustersEdgeNativeImport(params *V1SpectroClustersEdgeNativeImportParams) (*V1SpectroClustersEdgeNativeImportCreated, error)
@@ -33229,6 +33231,45 @@ func (a *Client) V1SpectroClustersDeleteProfiles(params *V1SpectroClustersDelete
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersDeleteProfiles: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+	V1SpectroClustersDetachClusterTemplate detaches a cluster from its cluster template
+
+	Removes a cluster from its cluster template. A cluster the template has
+
+not reconciled is unbound only; a reconciled one is moved to a new version
+of each cluster profile it runs. Nothing is repaved.
+*/
+func (a *Client) V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewV1SpectroClustersDetachClusterTemplateParams()
+	}
+
+	result, err := a.transport.Submit(&runtime.ClientOperation{
+		ID:                 "v1SpectroClustersDetachClusterTemplate",
+		Method:             "POST",
+		PathPattern:        "/v1/spectroclusters/{uid}/clusterTemplates/detach",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &V1SpectroClustersDetachClusterTemplateReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	})
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*V1SpectroClustersDetachClusterTemplateOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersDetachClusterTemplate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

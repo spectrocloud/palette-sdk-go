@@ -5288,15 +5288,6 @@
         ],
         "summary": "Deletes the specified machine pool",
         "operationId": "v1CloudConfigsEdgeNativeMachinePoolDelete",
-        "parameters": [
-          {
-            "type": "boolean",
-            "default": false,
-            "description": "If set to true the machine pool will be permanently deleted",
-            "name": "hardDelete",
-            "in": "query"
-          }
-        ],
         "responses": {
           "204": {
             "description": "The resource was deleted successfully"
@@ -24437,6 +24428,49 @@
             "description": "Eligibility check result",
             "schema": {
               "$ref": "#/definitions/v1SpectroClusterAttachEligibilityResponse"
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "type": "string",
+          "description": "Cluster uid",
+          "name": "uid",
+          "in": "path",
+          "required": true
+        }
+      ]
+    },
+    "/v1/spectroclusters/{uid}/clusterTemplates/detach": {
+      "post": {
+        "description": "Removes a cluster from its cluster template. A cluster the template has\nnot reconciled is unbound only; a reconciled one is moved to a new version\nof each cluster profile it runs. Nothing is repaved.\n",
+        "tags": [
+          "v1"
+        ],
+        "summary": "Detach a cluster from its cluster template",
+        "operationId": "v1SpectroClustersDetachClusterTemplate",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1SpectroClusterDetachTemplateEntity"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cluster template detach result",
+            "schema": {
+              "$ref": "#/definitions/v1SpectroClusterDetachTemplateResponse"
+            },
+            "headers": {
+              "AuditUid": {
+                "type": "string",
+                "description": "Audit uid for the request"
+              }
             }
           }
         }
@@ -62319,6 +62353,72 @@
         },
         "startTime": {
           "$ref": "#/definitions/v1Time"
+        }
+      }
+    },
+    "v1SpectroClusterDetachTemplateEntity": {
+      "description": "Request body for detaching a cluster from its cluster template",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "spec": {
+          "type": "object",
+          "required": [
+            "version"
+          ],
+          "properties": {
+            "version": {
+              "description": "Version for the new version of every cluster profile the cluster\nruns. Must be valid semver and unused in each profile.\n",
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "v1SpectroClusterDetachTemplateProfile": {
+      "description": "A cluster profile version created by the detach",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Cluster profile name, unchanged by the detach",
+          "type": "string"
+        },
+        "profileUid": {
+          "description": "Uid of the new version the cluster now runs",
+          "type": "string"
+        },
+        "sourceProfileUid": {
+          "description": "Uid of the version the cluster ran before the detach",
+          "type": "string"
+        },
+        "version": {
+          "description": "Version created, supplied by the caller or generated",
+          "type": "string"
+        }
+      }
+    },
+    "v1SpectroClusterDetachTemplateResponse": {
+      "description": "Result of detaching a cluster from its cluster template",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "description": "Set by the server. cancelAttachment: unbound only, nothing created.\ndetach: cluster profile versions created.\n",
+          "type": "string",
+          "enum": [
+            "cancelAttachment",
+            "detach"
+          ],
+          "x-omitempty": false
+        },
+        "profiles": {
+          "description": "Cluster profile versions created; empty for cancelAttachment",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/v1SpectroClusterDetachTemplateProfile"
+          },
+          "x-omitempty": false
         }
       }
     },
