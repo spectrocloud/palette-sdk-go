@@ -32,6 +32,9 @@ type V1SpectroClusterUIDStatusSummary struct {
 	// cluster import
 	ClusterImport *V1ClusterImport `json:"clusterImport,omitempty"`
 
+	// cluster template attachment
+	ClusterTemplateAttachment *V1ClusterTemplateAttachmentSummary `json:"clusterTemplateAttachment,omitempty"`
+
 	// conditions
 	Conditions []*V1ClusterCondition `json:"conditions"`
 
@@ -98,6 +101,10 @@ func (m *V1SpectroClusterUIDStatusSummary) Validate(formats strfmt.Registry) err
 	}
 
 	if err := m.validateClusterImport(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateClusterTemplateAttachment(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -247,6 +254,25 @@ func (m *V1SpectroClusterUIDStatusSummary) validateClusterImport(formats strfmt.
 				return ve.ValidateName("clusterImport")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("clusterImport")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *V1SpectroClusterUIDStatusSummary) validateClusterTemplateAttachment(formats strfmt.Registry) error {
+	if swag.IsZero(m.ClusterTemplateAttachment) { // not required
+		return nil
+	}
+
+	if m.ClusterTemplateAttachment != nil {
+		if err := m.ClusterTemplateAttachment.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("clusterTemplateAttachment")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("clusterTemplateAttachment")
 			}
 			return err
 		}
@@ -595,6 +621,10 @@ func (m *V1SpectroClusterUIDStatusSummary) ContextValidate(ctx context.Context, 
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateClusterTemplateAttachment(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateConditions(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -742,6 +772,27 @@ func (m *V1SpectroClusterUIDStatusSummary) contextValidateClusterImport(ctx cont
 				return ve.ValidateName("clusterImport")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("clusterImport")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *V1SpectroClusterUIDStatusSummary) contextValidateClusterTemplateAttachment(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.ClusterTemplateAttachment != nil {
+
+		if swag.IsZero(m.ClusterTemplateAttachment) { // not required
+			return nil
+		}
+
+		if err := m.ClusterTemplateAttachment.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("clusterTemplateAttachment")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("clusterTemplateAttachment")
 			}
 			return err
 		}

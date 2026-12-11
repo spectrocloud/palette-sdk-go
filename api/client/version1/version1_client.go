@@ -568,8 +568,6 @@ type ClientService interface {
 
 	V1SystemRegistriesNameDelete(params *V1SystemRegistriesNameDeleteParams) (*V1SystemRegistriesNameDeleteNoContent, error)
 
-	V1SystemRegistriesNameGet(params *V1SystemRegistriesNameGetParams) (*V1SystemRegistriesNameGetOK, error)
-
 	V1SystemRegistriesNameUpdate(params *V1SystemRegistriesNameUpdateParams) (*V1SystemRegistriesNameUpdateNoContent, error)
 
 	V1SystemSecurityModeGet(params *V1SystemSecurityModeGetParams) (*V1SystemSecurityModeGetOK, error)
@@ -772,7 +770,7 @@ type ClientService interface {
 
 	V1AuthOrg(params *V1AuthOrgParams) (*V1AuthOrgOK, error)
 
-	V1AuthRefresh(params *V1AuthRefreshParams) (*V1AuthRefreshOK, error)
+	V1AuthTokenRefresh(params *V1AuthTokenRefreshParams) (*V1AuthTokenRefreshOK, error)
 
 	V1Authenticate(params *V1AuthenticateParams) (*V1AuthenticateOK, error)
 
@@ -1400,10 +1398,6 @@ type ClientService interface {
 
 	V1EcrRegistriesValidate(params *V1EcrRegistriesValidateParams) (*V1EcrRegistriesValidateNoContent, error)
 
-	V1EdgeHostDeviceHostCheckSumUpdate(params *V1EdgeHostDeviceHostCheckSumUpdateParams) (*V1EdgeHostDeviceHostCheckSumUpdateNoContent, error)
-
-	V1EdgeHostDeviceHostPairingKeyUpdate(params *V1EdgeHostDeviceHostPairingKeyUpdateParams) (*V1EdgeHostDeviceHostPairingKeyUpdateNoContent, error)
-
 	V1EdgeHostDevicesCreate(params *V1EdgeHostDevicesCreateParams) (*V1EdgeHostDevicesCreateCreated, error)
 
 	V1EdgeHostDevicesHealthUpdate(params *V1EdgeHostDevicesHealthUpdateParams) (*V1EdgeHostDevicesHealthUpdateNoContent, error)
@@ -1812,6 +1806,8 @@ type ClientService interface {
 
 	V1SpectroClustersAzureValidate(params *V1SpectroClustersAzureValidateParams) (*V1SpectroClustersAzureValidateOK, error)
 
+	V1SpectroClustersCancelClusterTemplateAttachment(params *V1SpectroClustersCancelClusterTemplateAttachmentParams) (*V1SpectroClustersCancelClusterTemplateAttachmentNoContent, error)
+
 	V1SpectroClustersCertificatesRenew(params *V1SpectroClustersCertificatesRenewParams) (*V1SpectroClustersCertificatesRenewNoContent, error)
 
 	V1SpectroClustersCloudStackCreate(params *V1SpectroClustersCloudStackCreateParams) (*V1SpectroClustersCloudStackCreateCreated, error)
@@ -1833,6 +1829,8 @@ type ClientService interface {
 	V1SpectroClustersDelete(params *V1SpectroClustersDeleteParams) (*V1SpectroClustersDeleteNoContent, error)
 
 	V1SpectroClustersDeleteProfiles(params *V1SpectroClustersDeleteProfilesParams) (*V1SpectroClustersDeleteProfilesNoContent, error)
+
+	V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateNoContent, error)
 
 	V1SpectroClustersEdgeNativeCreate(params *V1SpectroClustersEdgeNativeCreateParams) (*V1SpectroClustersEdgeNativeCreateCreated, error)
 
@@ -1940,8 +1938,6 @@ type ClientService interface {
 
 	V1SpectroClustersUIDAssets(params *V1SpectroClustersUIDAssetsParams) (*V1SpectroClustersUIDAssetsNoContent, error)
 
-	V1SpectroClustersUIDAssetsGet(params *V1SpectroClustersUIDAssetsGetParams) (*V1SpectroClustersUIDAssetsGetOK, error)
-
 	V1SpectroClustersUIDClusterMetaAttributeUpdate(params *V1SpectroClustersUIDClusterMetaAttributeUpdateParams) (*V1SpectroClustersUIDClusterMetaAttributeUpdateNoContent, error)
 
 	V1SpectroClustersUIDConfigNamespacesGet(params *V1SpectroClustersUIDConfigNamespacesGetParams) (*V1SpectroClustersUIDConfigNamespacesGetOK, error)
@@ -1975,8 +1971,6 @@ type ClientService interface {
 	V1SpectroClustersUIDImportManifest(params *V1SpectroClustersUIDImportManifestParams, writer io.Writer) (*V1SpectroClustersUIDImportManifestOK, error)
 
 	V1SpectroClustersUIDImportUpgradePatch(params *V1SpectroClustersUIDImportUpgradePatchParams) (*V1SpectroClustersUIDImportUpgradePatchNoContent, error)
-
-	V1SpectroClustersUIDKubeConfig(params *V1SpectroClustersUIDKubeConfigParams, writer io.Writer) (*V1SpectroClustersUIDKubeConfigOK, error)
 
 	V1SpectroClustersUIDKubeConfigClientDelete(params *V1SpectroClustersUIDKubeConfigClientDeleteParams) (*V1SpectroClustersUIDKubeConfigClientDeleteNoContent, error)
 
@@ -2110,8 +2104,6 @@ type ClientService interface {
 
 	V1SpectroClustersVsphereValidate(params *V1SpectroClustersVsphereValidateParams) (*V1SpectroClustersVsphereValidateOK, error)
 
-	V1SpectrospectroInstallerCreate(params *V1SpectrospectroInstallerCreateParams) (*V1SpectrospectroInstallerCreateCreated, error)
-
 	V1SyftScanLogImageSBOMGet(params *V1SyftScanLogImageSBOMGetParams, writer io.Writer) (*V1SyftScanLogImageSBOMGetOK, error)
 
 	V1SystemActivate(params *V1SystemActivateParams) (*V1SystemActivateOK, *V1SystemActivateCreated, error)
@@ -2209,8 +2201,6 @@ type ClientService interface {
 	V1TeamsProjectRolesPut(params *V1TeamsProjectRolesPutParams) (*V1TeamsProjectRolesPutNoContent, error)
 
 	V1TeamsResourceRolesUIDUpdate(params *V1TeamsResourceRolesUIDUpdateParams) (*V1TeamsResourceRolesUIDUpdateNoContent, error)
-
-	V1TeamsSummaryGet(params *V1TeamsSummaryGetParams) (*V1TeamsSummaryGetOK, error)
 
 	V1TeamsUIDDelete(params *V1TeamsUIDDeleteParams) (*V1TeamsUIDDeleteNoContent, error)
 
@@ -2375,8 +2365,6 @@ type ClientService interface {
 	V1UsersResourceRolesUIDUpdate(params *V1UsersResourceRolesUIDUpdateParams) (*V1UsersResourceRolesUIDUpdateNoContent, error)
 
 	V1UsersStatusLoginMode(params *V1UsersStatusLoginModeParams) (*V1UsersStatusLoginModeNoContent, error)
-
-	V1UsersSummaryGet(params *V1UsersSummaryGetParams) (*V1UsersSummaryGetOK, error)
 
 	V1UsersSystemFeature(params *V1UsersSystemFeatureParams) (*V1UsersSystemFeatureOK, error)
 
@@ -11722,40 +11710,6 @@ func (a *Client) V1SystemRegistriesNameDelete(params *V1SystemRegistriesNameDele
 }
 
 /*
-V1SystemRegistriesNameGet gets the specified registry
-*/
-func (a *Client) V1SystemRegistriesNameGet(params *V1SystemRegistriesNameGetParams) (*V1SystemRegistriesNameGetOK, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1SystemRegistriesNameGetParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "V1SystemRegistriesNameGet",
-		Method:             "GET",
-		PathPattern:        "/v1/system/config/registries/{registryName}",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1SystemRegistriesNameGetReader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1SystemRegistriesNameGetOK)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for V1SystemRegistriesNameGet: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
 V1SystemRegistriesNameUpdate updates the specified registry
 */
 func (a *Client) V1SystemRegistriesNameUpdate(params *V1SystemRegistriesNameUpdateParams) (*V1SystemRegistriesNameUpdateNoContent, error) {
@@ -15206,38 +15160,38 @@ func (a *Client) V1AuthOrg(params *V1AuthOrgParams) (*V1AuthOrgOK, error) {
 }
 
 /*
-V1AuthRefresh refreshes authentication token
+V1AuthTokenRefresh refreshes authentication token
 
-Returns a new token within refresh timeout and same session id is maintained
+Returns a new token within refresh timeout and same session id is maintained. The token is read from the request body so it never appears in the request URL.
 */
-func (a *Client) V1AuthRefresh(params *V1AuthRefreshParams) (*V1AuthRefreshOK, error) {
+func (a *Client) V1AuthTokenRefresh(params *V1AuthTokenRefreshParams) (*V1AuthTokenRefreshOK, error) {
 	// TODO: Validate the params before sending
 	if params == nil {
-		params = NewV1AuthRefreshParams()
+		params = NewV1AuthTokenRefreshParams()
 	}
 
 	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1AuthRefresh",
-		Method:             "GET",
-		PathPattern:        "/v1/auth/refresh/{token}",
+		ID:                 "v1AuthTokenRefresh",
+		Method:             "POST",
+		PathPattern:        "/v1/auth/refresh",
 		ProducesMediaTypes: []string{"application/json"},
 		ConsumesMediaTypes: []string{"application/json"},
 		Schemes:            []string{"http", "https"},
 		Params:             params,
-		Reader:             &V1AuthRefreshReader{formats: a.formats},
+		Reader:             &V1AuthTokenRefreshReader{formats: a.formats},
 		Context:            params.Context,
 		Client:             params.HTTPClient,
 	})
 	if err != nil {
 		return nil, err
 	}
-	success, ok := result.(*V1AuthRefreshOK)
+	success, ok := result.(*V1AuthTokenRefreshOK)
 	if ok {
 		return success, nil
 	}
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1AuthRefresh: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	msg := fmt.Sprintf("unexpected success response for v1AuthTokenRefresh: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -25919,74 +25873,6 @@ func (a *Client) V1EcrRegistriesValidate(params *V1EcrRegistriesValidateParams) 
 }
 
 /*
-V1EdgeHostDeviceHostCheckSumUpdate updates the specified edge host device host check sum
-*/
-func (a *Client) V1EdgeHostDeviceHostCheckSumUpdate(params *V1EdgeHostDeviceHostCheckSumUpdateParams) (*V1EdgeHostDeviceHostCheckSumUpdateNoContent, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1EdgeHostDeviceHostCheckSumUpdateParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1EdgeHostDeviceHostCheckSumUpdate",
-		Method:             "PATCH",
-		PathPattern:        "/v1/edgehosts/{uid}/hostCheckSum",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1EdgeHostDeviceHostCheckSumUpdateReader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1EdgeHostDeviceHostCheckSumUpdateNoContent)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1EdgeHostDeviceHostCheckSumUpdate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
-V1EdgeHostDeviceHostPairingKeyUpdate updates the specified edge host device host pairing key
-*/
-func (a *Client) V1EdgeHostDeviceHostPairingKeyUpdate(params *V1EdgeHostDeviceHostPairingKeyUpdateParams) (*V1EdgeHostDeviceHostPairingKeyUpdateNoContent, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1EdgeHostDeviceHostPairingKeyUpdateParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1EdgeHostDeviceHostPairingKeyUpdate",
-		Method:             "PATCH",
-		PathPattern:        "/v1/edgehosts/{uid}/hostPairingKey",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1EdgeHostDeviceHostPairingKeyUpdateReader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1EdgeHostDeviceHostPairingKeyUpdateNoContent)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1EdgeHostDeviceHostPairingKeyUpdate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
 V1EdgeHostDevicesCreate creates the edge host device
 */
 func (a *Client) V1EdgeHostDevicesCreate(params *V1EdgeHostDevicesCreateParams) (*V1EdgeHostDevicesCreateCreated, error) {
@@ -32977,6 +32863,42 @@ func (a *Client) V1SpectroClustersAzureValidate(params *V1SpectroClustersAzureVa
 }
 
 /*
+V1SpectroClustersCancelClusterTemplateAttachment cancels a cluster s cluster template attachment
+
+Unbinds a cluster the template has not reconciled. Refused for a reconciled cluster.
+*/
+func (a *Client) V1SpectroClustersCancelClusterTemplateAttachment(params *V1SpectroClustersCancelClusterTemplateAttachmentParams) (*V1SpectroClustersCancelClusterTemplateAttachmentNoContent, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewV1SpectroClustersCancelClusterTemplateAttachmentParams()
+	}
+
+	result, err := a.transport.Submit(&runtime.ClientOperation{
+		ID:                 "v1SpectroClustersCancelClusterTemplateAttachment",
+		Method:             "POST",
+		PathPattern:        "/v1/spectroclusters/{uid}/clusterTemplates/attach/cancel",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &V1SpectroClustersCancelClusterTemplateAttachmentReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	})
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*V1SpectroClustersCancelClusterTemplateAttachmentNoContent)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersCancelClusterTemplateAttachment: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 V1SpectroClustersCertificatesRenew sets the cluster control plane nodes kubernetes certificates for renewal
 */
 func (a *Client) V1SpectroClustersCertificatesRenew(params *V1SpectroClustersCertificatesRenewParams) (*V1SpectroClustersCertificatesRenewNoContent, error) {
@@ -33347,6 +33269,44 @@ func (a *Client) V1SpectroClustersDeleteProfiles(params *V1SpectroClustersDelete
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersDeleteProfiles: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+	V1SpectroClustersDetachClusterTemplate detaches a cluster from its cluster template
+
+	Moves a reconciled cluster to a new version of each of its cluster profiles
+
+and unbinds it from the template. Refused for an unreconciled cluster.
+*/
+func (a *Client) V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateNoContent, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewV1SpectroClustersDetachClusterTemplateParams()
+	}
+
+	result, err := a.transport.Submit(&runtime.ClientOperation{
+		ID:                 "v1SpectroClustersDetachClusterTemplate",
+		Method:             "POST",
+		PathPattern:        "/v1/spectroclusters/{uid}/clusterTemplates/detach",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &V1SpectroClustersDetachClusterTemplateReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	})
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*V1SpectroClustersDetachClusterTemplateNoContent)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersDetachClusterTemplate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -35170,40 +35130,6 @@ func (a *Client) V1SpectroClustersUIDAssets(params *V1SpectroClustersUIDAssetsPa
 }
 
 /*
-V1SpectroClustersUIDAssetsGet gets the cluster asset doc
-*/
-func (a *Client) V1SpectroClustersUIDAssetsGet(params *V1SpectroClustersUIDAssetsGetParams) (*V1SpectroClustersUIDAssetsGetOK, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1SpectroClustersUIDAssetsGetParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1SpectroClustersUidAssetsGet",
-		Method:             "GET",
-		PathPattern:        "/v1/spectroclusters/{uid}/assets",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1SpectroClustersUIDAssetsGetReader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1SpectroClustersUIDAssetsGetOK)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersUidAssetsGet: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
 V1SpectroClustersUIDClusterMetaAttributeUpdate updates the specified cluster meta attribute
 */
 func (a *Client) V1SpectroClustersUIDClusterMetaAttributeUpdate(params *V1SpectroClustersUIDClusterMetaAttributeUpdateParams) (*V1SpectroClustersUIDClusterMetaAttributeUpdateNoContent, error) {
@@ -35778,40 +35704,6 @@ func (a *Client) V1SpectroClustersUIDImportUpgradePatch(params *V1SpectroCluster
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersUidImportUpgradePatch: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
-V1SpectroClustersUIDKubeConfig returns the specified cluster s kube config file
-*/
-func (a *Client) V1SpectroClustersUIDKubeConfig(params *V1SpectroClustersUIDKubeConfigParams, writer io.Writer) (*V1SpectroClustersUIDKubeConfigOK, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1SpectroClustersUIDKubeConfigParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1SpectroClustersUidKubeConfig",
-		Method:             "GET",
-		PathPattern:        "/v1/spectroclusters/{uid}/assets/kubeconfig",
-		ProducesMediaTypes: []string{"application/octet-stream"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1SpectroClustersUIDKubeConfigReader{formats: a.formats, writer: writer},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1SpectroClustersUIDKubeConfigOK)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersUidKubeConfig: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -38064,40 +37956,6 @@ func (a *Client) V1SpectroClustersVsphereValidate(params *V1SpectroClustersVsphe
 }
 
 /*
-V1SpectrospectroInstallerCreate creates the spectro installer
-*/
-func (a *Client) V1SpectrospectroInstallerCreate(params *V1SpectrospectroInstallerCreateParams) (*V1SpectrospectroInstallerCreateCreated, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1SpectrospectroInstallerCreateParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1SpectrospectroInstallerCreate",
-		Method:             "POST",
-		PathPattern:        "/v1/installers/spectro",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1SpectrospectroInstallerCreateReader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1SpectrospectroInstallerCreateCreated)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1SpectrospectroInstallerCreate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
 V1SyftScanLogImageSBOMGet returns the image sbom of syft scan log of cluster
 */
 func (a *Client) V1SyftScanLogImageSBOMGet(params *V1SyftScanLogImageSBOMGetParams, writer io.Writer) (*V1SyftScanLogImageSBOMGetOK, error) {
@@ -39773,40 +39631,6 @@ func (a *Client) V1TeamsResourceRolesUIDUpdate(params *V1TeamsResourceRolesUIDUp
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for v1TeamsResourceRolesUidUpdate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
-V1TeamsSummaryGet retrieves a list of teams summary with provided filter spec
-*/
-func (a *Client) V1TeamsSummaryGet(params *V1TeamsSummaryGetParams) (*V1TeamsSummaryGetOK, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1TeamsSummaryGetParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1TeamsSummaryGet",
-		Method:             "POST",
-		PathPattern:        "/v1/teams/summary",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1TeamsSummaryGetReader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1TeamsSummaryGetOK)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1TeamsSummaryGet: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -42617,40 +42441,6 @@ func (a *Client) V1UsersStatusLoginMode(params *V1UsersStatusLoginModeParams) (*
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for v1UsersStatusLoginMode: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
-V1UsersSummaryGet retrieves a list of users summary with provided filter spec
-*/
-func (a *Client) V1UsersSummaryGet(params *V1UsersSummaryGetParams) (*V1UsersSummaryGetOK, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewV1UsersSummaryGetParams()
-	}
-
-	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1UsersSummaryGet",
-		Method:             "POST",
-		PathPattern:        "/v1/users/summary",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &V1UsersSummaryGetReader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	})
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*V1UsersSummaryGetOK)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1UsersSummaryGet: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
