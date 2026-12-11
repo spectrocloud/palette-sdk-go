@@ -1617,14 +1617,24 @@
         }
       ]
     },
-    "/v1/auth/refresh/{token}": {
-      "get": {
-        "description": "Returns a new token within refresh timeout and same session id is maintained",
+    "/v1/auth/refresh": {
+      "post": {
+        "description": "Returns a new token within refresh timeout and same session id is maintained. The token is read from the request body so it never appears in the request URL.",
         "tags": [
           "v1"
         ],
         "summary": "Refreshes authentication token",
-        "operationId": "v1AuthRefresh",
+        "operationId": "v1AuthTokenRefresh",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1AuthRefreshRequest"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -1633,23 +1643,7 @@
             }
           }
         }
-      },
-      "parameters": [
-        {
-          "type": "boolean",
-          "default": true,
-          "description": "Describes a way to set cookie from backend.",
-          "name": "setCookie",
-          "in": "query"
-        },
-        {
-          "type": "string",
-          "description": "Non expired Authorization token",
-          "name": "token",
-          "in": "path",
-          "required": true
-        }
-      ]
+      }
     },
     "/v1/auth/sso/idps": {
       "get": {
@@ -24415,6 +24409,36 @@
         }
       ]
     },
+    "/v1/spectroclusters/{uid}/clusterTemplates/attach/cancel": {
+      "post": {
+        "description": "Unbinds a cluster the template has not reconciled. Refused for a reconciled cluster.\n",
+        "tags": [
+          "v1"
+        ],
+        "summary": "Cancel a cluster's cluster template attachment",
+        "operationId": "v1SpectroClustersCancelClusterTemplateAttachment",
+        "responses": {
+          "204": {
+            "description": "Ok response without content",
+            "headers": {
+              "AuditUid": {
+                "type": "string",
+                "description": "Audit uid for the request"
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "type": "string",
+          "description": "Cluster uid",
+          "name": "uid",
+          "in": "path",
+          "required": true
+        }
+      ]
+    },
     "/v1/spectroclusters/{uid}/clusterTemplates/attach/validate": {
       "get": {
         "description": "Read-only check of whether a cluster is eligible to be attached to a\ncluster template. No cluster or template state is modified.\n",
@@ -24444,7 +24468,7 @@
     },
     "/v1/spectroclusters/{uid}/clusterTemplates/detach": {
       "post": {
-        "description": "Removes a cluster from its cluster template. A cluster the template has\nnot reconciled is unbound only; a reconciled one is moved to a new version\nof each cluster profile it runs. Nothing is repaved.\n",
+        "description": "Moves a reconciled cluster to a new version of each of its cluster profiles\nand unbinds it from the template. Refused for an unreconciled cluster.\n",
         "tags": [
           "v1"
         ],
@@ -24461,11 +24485,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Cluster template detach result",
-            "schema": {
-              "$ref": "#/definitions/v1SpectroClusterDetachTemplateResponse"
-            },
+          "204": {
+            "description": "Ok response without content",
             "headers": {
               "AuditUid": {
                 "type": "string",
@@ -38532,6 +38553,26 @@
         }
       }
     },
+    "v1AuthRefreshRequest": {
+      "description": "Request to refresh an authorization token. The token is passed in the body so it never appears in the request URL.",
+      "type": "object",
+      "required": [
+        "token"
+      ],
+      "properties": {
+        "setCookie": {
+          "description": "Describes a way to set cookie from backend.",
+          "type": "boolean",
+          "default": false,
+          "minLength": 1
+        },
+        "token": {
+          "description": "Non expired Authorization token",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "v1AuthTokenRevoke": {
       "properties": {
         "tokens": {
@@ -45895,6 +45936,35 @@
           "x-omitempty": false
         },
         "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "v1ClusterTemplateAttachmentSummary": {
+      "description": "Detach or cancel action for a cluster attached to a cluster template. The object is omitted when the cluster is not attached to a cluster template.",
+      "type": "object",
+      "required": [
+        "action",
+        "isEligible"
+      ],
+      "properties": {
+        "action": {
+          "description": "Operation that applies to the cluster",
+          "type": "string",
+          "enum": [
+            "detach",
+            "cancel"
+          ]
+        },
+        "isEligible": {
+          "description": "Whether the action can run now",
+          "type": "boolean"
+        },
+        "reasons": {
+          "description": "Why the action cannot run; empty when eligible",
           "type": "array",
           "items": {
             "type": "string"
@@ -62377,51 +62447,6 @@
         }
       }
     },
-    "v1SpectroClusterDetachTemplateProfile": {
-      "description": "A cluster profile version created by the detach",
-      "type": "object",
-      "properties": {
-        "name": {
-          "description": "Cluster profile name, unchanged by the detach",
-          "type": "string"
-        },
-        "profileUid": {
-          "description": "Uid of the new version the cluster now runs",
-          "type": "string"
-        },
-        "sourceProfileUid": {
-          "description": "Uid of the version the cluster ran before the detach",
-          "type": "string"
-        },
-        "version": {
-          "description": "Version created, supplied by the caller or generated",
-          "type": "string"
-        }
-      }
-    },
-    "v1SpectroClusterDetachTemplateResponse": {
-      "description": "Result of detaching a cluster from its cluster template",
-      "type": "object",
-      "properties": {
-        "mode": {
-          "description": "Set by the server. cancelAttachment: unbound only, nothing created.\ndetach: cluster profile versions created.\n",
-          "type": "string",
-          "enum": [
-            "cancelAttachment",
-            "detach"
-          ],
-          "x-omitempty": false
-        },
-        "profiles": {
-          "description": "Cluster profile versions created; empty for cancelAttachment",
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/v1SpectroClusterDetachTemplateProfile"
-          },
-          "x-omitempty": false
-        }
-      }
-    },
     "v1SpectroClusterHealthCondition": {
       "description": "Spectro cluster health condition",
       "properties": {
@@ -63473,6 +63498,9 @@
         },
         "clusterImport": {
           "$ref": "#/definitions/v1ClusterImport"
+        },
+        "clusterTemplateAttachment": {
+          "$ref": "#/definitions/v1ClusterTemplateAttachmentSummary"
         },
         "conditions": {
           "type": "array",

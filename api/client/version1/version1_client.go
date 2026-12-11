@@ -770,7 +770,7 @@ type ClientService interface {
 
 	V1AuthOrg(params *V1AuthOrgParams) (*V1AuthOrgOK, error)
 
-	V1AuthRefresh(params *V1AuthRefreshParams) (*V1AuthRefreshOK, error)
+	V1AuthTokenRefresh(params *V1AuthTokenRefreshParams) (*V1AuthTokenRefreshOK, error)
 
 	V1Authenticate(params *V1AuthenticateParams) (*V1AuthenticateOK, error)
 
@@ -1806,6 +1806,8 @@ type ClientService interface {
 
 	V1SpectroClustersAzureValidate(params *V1SpectroClustersAzureValidateParams) (*V1SpectroClustersAzureValidateOK, error)
 
+	V1SpectroClustersCancelClusterTemplateAttachment(params *V1SpectroClustersCancelClusterTemplateAttachmentParams) (*V1SpectroClustersCancelClusterTemplateAttachmentNoContent, error)
+
 	V1SpectroClustersCertificatesRenew(params *V1SpectroClustersCertificatesRenewParams) (*V1SpectroClustersCertificatesRenewNoContent, error)
 
 	V1SpectroClustersCloudStackCreate(params *V1SpectroClustersCloudStackCreateParams) (*V1SpectroClustersCloudStackCreateCreated, error)
@@ -1828,7 +1830,7 @@ type ClientService interface {
 
 	V1SpectroClustersDeleteProfiles(params *V1SpectroClustersDeleteProfilesParams) (*V1SpectroClustersDeleteProfilesNoContent, error)
 
-	V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateOK, error)
+	V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateNoContent, error)
 
 	V1SpectroClustersEdgeNativeCreate(params *V1SpectroClustersEdgeNativeCreateParams) (*V1SpectroClustersEdgeNativeCreateCreated, error)
 
@@ -15158,38 +15160,38 @@ func (a *Client) V1AuthOrg(params *V1AuthOrgParams) (*V1AuthOrgOK, error) {
 }
 
 /*
-V1AuthRefresh refreshes authentication token
+V1AuthTokenRefresh refreshes authentication token
 
-Returns a new token within refresh timeout and same session id is maintained
+Returns a new token within refresh timeout and same session id is maintained. The token is read from the request body so it never appears in the request URL.
 */
-func (a *Client) V1AuthRefresh(params *V1AuthRefreshParams) (*V1AuthRefreshOK, error) {
+func (a *Client) V1AuthTokenRefresh(params *V1AuthTokenRefreshParams) (*V1AuthTokenRefreshOK, error) {
 	// TODO: Validate the params before sending
 	if params == nil {
-		params = NewV1AuthRefreshParams()
+		params = NewV1AuthTokenRefreshParams()
 	}
 
 	result, err := a.transport.Submit(&runtime.ClientOperation{
-		ID:                 "v1AuthRefresh",
-		Method:             "GET",
-		PathPattern:        "/v1/auth/refresh/{token}",
+		ID:                 "v1AuthTokenRefresh",
+		Method:             "POST",
+		PathPattern:        "/v1/auth/refresh",
 		ProducesMediaTypes: []string{"application/json"},
 		ConsumesMediaTypes: []string{"application/json"},
 		Schemes:            []string{"http", "https"},
 		Params:             params,
-		Reader:             &V1AuthRefreshReader{formats: a.formats},
+		Reader:             &V1AuthTokenRefreshReader{formats: a.formats},
 		Context:            params.Context,
 		Client:             params.HTTPClient,
 	})
 	if err != nil {
 		return nil, err
 	}
-	success, ok := result.(*V1AuthRefreshOK)
+	success, ok := result.(*V1AuthTokenRefreshOK)
 	if ok {
 		return success, nil
 	}
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for v1AuthRefresh: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	msg := fmt.Sprintf("unexpected success response for v1AuthTokenRefresh: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -32861,6 +32863,42 @@ func (a *Client) V1SpectroClustersAzureValidate(params *V1SpectroClustersAzureVa
 }
 
 /*
+V1SpectroClustersCancelClusterTemplateAttachment cancels a cluster s cluster template attachment
+
+Unbinds a cluster the template has not reconciled. Refused for a reconciled cluster.
+*/
+func (a *Client) V1SpectroClustersCancelClusterTemplateAttachment(params *V1SpectroClustersCancelClusterTemplateAttachmentParams) (*V1SpectroClustersCancelClusterTemplateAttachmentNoContent, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewV1SpectroClustersCancelClusterTemplateAttachmentParams()
+	}
+
+	result, err := a.transport.Submit(&runtime.ClientOperation{
+		ID:                 "v1SpectroClustersCancelClusterTemplateAttachment",
+		Method:             "POST",
+		PathPattern:        "/v1/spectroclusters/{uid}/clusterTemplates/attach/cancel",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &V1SpectroClustersCancelClusterTemplateAttachmentReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	})
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*V1SpectroClustersCancelClusterTemplateAttachmentNoContent)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for v1SpectroClustersCancelClusterTemplateAttachment: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 V1SpectroClustersCertificatesRenew sets the cluster control plane nodes kubernetes certificates for renewal
 */
 func (a *Client) V1SpectroClustersCertificatesRenew(params *V1SpectroClustersCertificatesRenewParams) (*V1SpectroClustersCertificatesRenewNoContent, error) {
@@ -33237,12 +33275,11 @@ func (a *Client) V1SpectroClustersDeleteProfiles(params *V1SpectroClustersDelete
 /*
 	V1SpectroClustersDetachClusterTemplate detaches a cluster from its cluster template
 
-	Removes a cluster from its cluster template. A cluster the template has
+	Moves a reconciled cluster to a new version of each of its cluster profiles
 
-not reconciled is unbound only; a reconciled one is moved to a new version
-of each cluster profile it runs. Nothing is repaved.
+and unbinds it from the template. Refused for an unreconciled cluster.
 */
-func (a *Client) V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateOK, error) {
+func (a *Client) V1SpectroClustersDetachClusterTemplate(params *V1SpectroClustersDetachClusterTemplateParams) (*V1SpectroClustersDetachClusterTemplateNoContent, error) {
 	// TODO: Validate the params before sending
 	if params == nil {
 		params = NewV1SpectroClustersDetachClusterTemplateParams()
@@ -33263,7 +33300,7 @@ func (a *Client) V1SpectroClustersDetachClusterTemplate(params *V1SpectroCluster
 	if err != nil {
 		return nil, err
 	}
-	success, ok := result.(*V1SpectroClustersDetachClusterTemplateOK)
+	success, ok := result.(*V1SpectroClustersDetachClusterTemplateNoContent)
 	if ok {
 		return success, nil
 	}

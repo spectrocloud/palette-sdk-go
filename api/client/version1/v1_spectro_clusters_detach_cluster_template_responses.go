@@ -7,12 +7,9 @@ package version1
 
 import (
 	"fmt"
-	"io"
 
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
-
-	"github.com/spectrocloud/palette-sdk-go/api/models"
 )
 
 // V1SpectroClustersDetachClusterTemplateReader is a Reader for the V1SpectroClustersDetachClusterTemplate structure.
@@ -23,8 +20,8 @@ type V1SpectroClustersDetachClusterTemplateReader struct {
 // ReadResponse reads a server response into the received o.
 func (o *V1SpectroClustersDetachClusterTemplateReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
 	switch response.Code() {
-	case 200:
-		result := NewV1SpectroClustersDetachClusterTemplateOK()
+	case 204:
+		result := NewV1SpectroClustersDetachClusterTemplateNoContent()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -35,43 +32,30 @@ func (o *V1SpectroClustersDetachClusterTemplateReader) ReadResponse(response run
 	}
 }
 
-// NewV1SpectroClustersDetachClusterTemplateOK creates a V1SpectroClustersDetachClusterTemplateOK with default headers values
-func NewV1SpectroClustersDetachClusterTemplateOK() *V1SpectroClustersDetachClusterTemplateOK {
-	return &V1SpectroClustersDetachClusterTemplateOK{}
+// NewV1SpectroClustersDetachClusterTemplateNoContent creates a V1SpectroClustersDetachClusterTemplateNoContent with default headers values
+func NewV1SpectroClustersDetachClusterTemplateNoContent() *V1SpectroClustersDetachClusterTemplateNoContent {
+	return &V1SpectroClustersDetachClusterTemplateNoContent{}
 }
 
 /*
-V1SpectroClustersDetachClusterTemplateOK handles this case with default header values.
+V1SpectroClustersDetachClusterTemplateNoContent handles this case with default header values.
 
-Cluster template detach result
+Ok response without content
 */
-type V1SpectroClustersDetachClusterTemplateOK struct {
+type V1SpectroClustersDetachClusterTemplateNoContent struct {
 	/*Audit uid for the request
 	 */
 	AuditUID string
-
-	Payload *models.V1SpectroClusterDetachTemplateResponse
 }
 
-func (o *V1SpectroClustersDetachClusterTemplateOK) Error() string {
-	return fmt.Sprintf("[POST /v1/spectroclusters/{uid}/clusterTemplates/detach][%d] v1SpectroClustersDetachClusterTemplateOK  %+v", 200, o.Payload)
+func (o *V1SpectroClustersDetachClusterTemplateNoContent) Error() string {
+	return fmt.Sprintf("[POST /v1/spectroclusters/{uid}/clusterTemplates/detach][%d] v1SpectroClustersDetachClusterTemplateNoContent ", 204)
 }
 
-func (o *V1SpectroClustersDetachClusterTemplateOK) GetPayload() *models.V1SpectroClusterDetachTemplateResponse {
-	return o.Payload
-}
-
-func (o *V1SpectroClustersDetachClusterTemplateOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+func (o *V1SpectroClustersDetachClusterTemplateNoContent) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response header AuditUid
 	o.AuditUID = response.GetHeader("AuditUid")
-
-	o.Payload = new(models.V1SpectroClusterDetachTemplateResponse)
-
-	// response payload
-	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
-		return err
-	}
 
 	return nil
 }

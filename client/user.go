@@ -24,8 +24,9 @@ func (h *V1Client) Authenticate(body *models.V1AuthLogin) (*models.V1UserToken, 
 
 // AuthRefreshToken refreshes jwt token.
 func (h *V1Client) AuthRefreshToken(token string) (*models.V1UserToken, error) {
-	params := clientv1.NewV1AuthRefreshParamsWithContext(h.ctx).WithToken(token)
-	resp, err := h.Client.V1AuthRefresh(params)
+	params := clientv1.NewV1AuthTokenRefreshParamsWithContext(h.ctx).
+		WithBody(&models.V1AuthRefreshRequest{Token: &token})
+	resp, err := h.Client.V1AuthTokenRefresh(params)
 	if err != nil {
 		return nil, err
 	}
